@@ -1,0 +1,62 @@
+/* layout.css
+   Is file ka kaam: app ka dhancha: sidebar, topbar, content. 960px se neeche sidebar drawer ban jata hai. */
+
+.shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+.shell__main { min-width: 0; display: flex; flex-direction: column; }
+.shell__scrim { display: none; }
+
+/* Sidebar */
+.sidebar {
+  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 1.25rem;
+  padding: 1rem 0.75rem; background: var(--surface); border-right: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 0.7rem; padding: 0.25rem 0.5rem; }
+.brand--large { padding: 0; margin-bottom: 1.25rem; }
+.brand__logo {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+  background: var(--accent); color: var(--accent-contrast);
+}
+.brand__name { font-weight: 700; letter-spacing: -0.01em; }
+.brand__tag { font-size: 0.78rem; color: var(--muted); }
+
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav__link {
+  display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.7rem; border-radius: var(--radius);
+  color: var(--text-2); font-weight: 500;
+}
+.nav__link:hover { background: var(--surface-hover); text-decoration: none; color: var(--text); }
+.nav__link--active { background: var(--accent-soft); color: var(--accent); }
+.nav__badge {
+  margin-left: auto; min-width: 22px; padding: 0 0.4rem; text-align: center; border-radius: 999px;
+  background: var(--tone-warning-bg); color: var(--tone-warning-fg); font-size: 0.78rem; font-weight: 700;
+}
+.sidebar__footer { margin-top: auto; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem; font-size: 0.8rem; min-width: 0; }
+.sidebar__footer code { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 0.6rem; height: var(--topbar-h);
+  padding: 0 1.5rem; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.topbar__spacer { flex: 1; }
+.topbar__menu { display: none; }
+
+/* Content: bachche (page header, cards...) ek ke neeche ek */
+.content {
+  width: 100%; max-width: var(--content-max); margin: 0 auto; padding: 1.5rem;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+/* Choti screen */
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    position: fixed; inset: 0 auto 0 0; z-index: 40; width: min(280px, 86vw); box-shadow: var(--shadow-lg);
+    transform: translateX(-100%); visibility: hidden; transition: transform 0.2s ease, visibility 0.2s;
+  }
+  .shell--nav-open .sidebar { transform: translateX(0); visibility: visible; }
+  .shell--nav-open .shell__scrim { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.45); }
+  .topbar { padding: 0 1rem; }
+  .topbar__menu { display: inline-flex; }
+  .content { padding: 1rem; }
+}

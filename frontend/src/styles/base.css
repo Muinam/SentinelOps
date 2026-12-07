@@ -1,0 +1,62 @@
+/* base.css
+   Is file ka kaam: reset aur aam cheezein: font, links, code, focus ka nishan, aur chhoti helper classes. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+ul, ol { padding: 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.4em;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+button { font: inherit; color: inherit; }
+
+/* Keyboard se chalne walon ke liye saaf focus ka nishan */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Sirf screen reader ke liye */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.muted { color: var(--muted); }
+.block { display: block; }
+.link { font-weight: 500; }
+
+/* Lamba text (error messages, diagnosis) */
+.prose { line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 75ch; }
+.subhead { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 1.1rem 0 0.5rem; }
+
+.codeblock {
+  margin: 0.75rem 0 1rem; padding: 0.75rem; border-radius: var(--radius);
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

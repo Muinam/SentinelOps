@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="SentinelOps console: review container incidents, approve fixes and follow every step." />
+    <title>SentinelOps</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Page dikhne se pehle theme laga do (saved choice, warna system ki setting) taake flash na aaye -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("sentinelops.theme");
+          var theme = saved === "light" || saved === "dark" ? saved : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

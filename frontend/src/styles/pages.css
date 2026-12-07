@@ -1,0 +1,77 @@
+/* pages.css
+   Is file ka kaam: pages ke layout aur dashboard ke widgets (stat cards, chart, breakdown), filters, connect screen. */
+
+/* ---------- Page header ---------- */
+.page-header { display: flex; flex-direction: column; gap: 0.5rem; }
+.page-header__back { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--muted); width: fit-content; }
+.page-header__back:hover { color: var(--accent); text-decoration: none; }
+.page-header__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.page-header__title { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+.page-header__subtitle { color: var(--muted); margin-top: 2px; }
+.page-header__actions { display: flex; align-items: center; gap: 0.75rem; }
+
+/* ---------- Grids ---------- */
+.grid { display: grid; gap: 1rem; }
+.grid--stats { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid--two { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.grid--detail { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+.grid--cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.stack { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.stack--narrow { max-width: 720px; }
+@media (max-width: 960px) {
+  .grid--two, .grid--detail { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Stat card ---------- */
+.stat { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.15rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.stat__icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--tone-bg); color: var(--tone-fg); flex-shrink: 0; }
+.stat__label { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+.stat__value { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat__hint { font-size: 0.78rem; color: var(--faint); }
+
+/* ---------- Chart ---------- */
+.chart { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; height: 200px; padding-top: 0.5rem; }
+.chart__col { display: flex; flex-direction: column; align-items: center; min-width: 0; height: 100%; }
+.chart__plot { flex: 1; width: 100%; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+.chart__bar { display: flex; flex-direction: column-reverse; width: 100%; max-width: 30px; min-height: 3px; border-radius: 5px 5px 0 0; overflow: hidden; background: var(--border); }
+.chart__seg { flex: 1 1 0; min-height: 0; }
+.chart__seg--resolved { background: var(--chart-resolved); }
+.chart__seg--review { background: var(--chart-review); }
+.chart__seg--other { background: var(--chart-other); }
+.chart__label { margin-top: 6px; font-size: 0.68rem; color: var(--faint); white-space: nowrap; }
+.chart__col:nth-child(even) .chart__label { visibility: hidden; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.9rem; font-size: 0.8rem; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend__swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* ---------- Status breakdown ---------- */
+.breakdown { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.breakdown__row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 36px; align-items: center; gap: 0.75rem; }
+.breakdown__track { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.breakdown__fill { height: 100%; border-radius: 999px; background: var(--tone-fg); }
+.breakdown__count { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Filters aur pager ---------- */
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.9rem; margin-bottom: 1rem; }
+.filters__item { display: flex; flex-direction: column; gap: 0.3rem; min-width: 170px; flex: 1 1 170px; }
+.filters__item--narrow { flex: 0 0 110px; min-width: 110px; }
+.filters__item label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--border); font-size: 0.85rem; }
+.pager__buttons { display: flex; gap: 0.5rem; }
+
+/* ---------- Decision panel aur approval card ---------- */
+.decision { border-color: var(--tone-warning-fg); }
+.decision .callout { margin-bottom: 1rem; }
+.decision__form { max-width: 560px; }
+.decision__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.approval { display: flex; flex-direction: column; gap: 0.85rem; }
+.approval__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.approval__title { font-weight: 700; font-size: 1.05rem; }
+.approval__problem { color: var(--text-2); }
+.approval__foot { margin-top: auto; padding-top: 0.25rem; }
+
+/* ---------- Connect screen ---------- */
+.connect { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: radial-gradient(1200px 500px at 50% -10%, var(--accent-soft), transparent), var(--bg); }
+.connect__card { width: min(460px, 100%); padding: 1.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.connect__title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+.connect .form { margin-top: 1.25rem; }
