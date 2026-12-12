@@ -3,3 +3,6 @@ __pycache__
 __init__.py
 .env
 imp.txt
+data
+venv
+.venv
