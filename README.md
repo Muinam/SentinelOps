@@ -33,9 +33,8 @@ SentinelOps watches containers, and when one fails it reads the live status and 
 15. [Web console](#15-web-console)
 16. [Testing and evaluation](#16-testing-and-evaluation)
 17. [How the project was developed](#17-how-the-project-was-developed)
-18. [Troubleshooting](#18-troubleshooting)
-19. [Known limits and roadmap](#19-known-limits-and-roadmap)
-20. [License and author](#20-license-and-author)
+18. [limits and roadmap](#18-known-limits-and-roadmap)
+19. [License and author](#19-license-and-author)
 
 ---
 
@@ -587,24 +586,7 @@ Practices that shaped the result:
 - **Pinned versions.** Several libraries in this stack change quickly, so versions are pinned and checked.
 - **Say what is not verified.** The limits below are stated plainly.
 
-## 18. Troubleshooting
-
-| Symptom | Cause and fix |
-|---------|---------------|
-| pip upgrades `langgraph-checkpoint` and imports break | Pin `langgraph-checkpoint==2.1.2` and `langgraph-checkpoint-sqlite==2.0.11` with `langgraph==0.2.45`. |
-| `TypeError: ... 'proxies'` when creating the Groq client | `groq==0.11.0` needs `httpx` below 0.28; install `httpx==0.27.2`. |
-| `model_not_found` (404) | The configured model is no longer served. Change `GROQ_MODEL`, or set `GROQ_FALLBACK_MODELS` so the router moves on by itself. |
-| 429 errors | Free-tier rate limit. The router retries with backoff; add fallback models or lower the load. |
-| The worker starts but nothing happens | `POLICY_ALLOWED_CONTAINERS` is empty, so Docker scanning is off. Set it. |
-| `503` from the API | `API_KEY` is not set in the backend `.env`. |
-| `401` from the API | The key does not match the one in the backend `.env`. |
-| The console says it cannot reach the API | Check that the API is running. In development use the `/api` address. For a separate origin, add it to `API_CORS_ORIGINS`. |
-| An incident stays in `detected` | The worker is not running (or another process is holding it). Start `python -m app.worker`. |
-| An incident stays in `awaiting_approval` after you approved | The worker resumes it on its next round; check that it is running. |
-| An import fails after copying files from a zip | Files from different versions are mixed. Run `python -m scripts.verify_install` and replace the files it lists. |
-| Times in the console are off by hours | Only affects databases that return times without a timezone; the console treats those as UTC. |
-
-## 19. Known limits and roadmap
+## 18. limits and roadmap
 
 **Known limits**
 
@@ -628,8 +610,8 @@ Practices that shaped the result:
 - Per-user sign-in so decisions are attributed to authenticated identities.
 - A larger evaluation set for the prompts.
 
-## 20. License and author
+## 19. License and author
 
-No license has been chosen yet. Add a `LICENSE` file before publishing the repository.
+This project is licensed under the **MIT License** — Copyright (c) 2026 Inam Ur Rehman.
 
 Author: Inam Ur Rehman
