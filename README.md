@@ -12,6 +12,10 @@ SentinelOps watches containers, and when one fails it reads the live status and 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169E1?logo=postgresql&logoColor=white)
 ![Backend checks](https://img.shields.io/badge/backend%20checks-117%20passing-2EA44F)
 
+![Dashboard](dashboard.png)
+
+![Dashboard Attention](dashboard_attention.png)
+
 ---
 
 ## Table of contents
